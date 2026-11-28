@@ -1,4 +1,83 @@
 {{ define "main" }}
+  <!-- BlogPosting, BreadcrumbList & Optional FAQPage JSON-LD Schema -->
+  {{ $featuredImgURL := "" }}
+  {{ if .Params.featured_image }}
+    {{ with resources.Get .Params.featured_image }}
+      {{ $resized := .Fill "1200x630 webp" }}
+      {{ $featuredImgURL = $resized.Permalink }}
+    {{ end }}
+  {{ end }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": {{ .Title | jsonify | safeJS }},
+        "description": {{ .Description | default (.Summary | plainify) | jsonify | safeJS }},
+        "inLanguage": {{ .Language.Lang | jsonify | safeJS }},
+        "datePublished": {{ .Date.Format "2006-01-02" | jsonify | safeJS }},
+        "dateModified": {{ (.Lastmod | default .Date).Format "2006-01-02" | jsonify | safeJS }},
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": {{ .Permalink | jsonify | safeJS }}
+        },
+        {{ with $featuredImgURL }}"image": [{{ . | jsonify | safeJS }}],{{ end }}
+        "author": {
+          "@type": "Organization",
+          "name": {{ (.Params.author | default "Golden Line Team") | jsonify | safeJS }},
+          "description": {{ (i18n "blogAuthorRole") | jsonify | safeJS }},
+          "url": {{ ("/about/" | absLangURL) | jsonify | safeJS }}
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Golden Line Transfers",
+          "url": {{ site.BaseURL | jsonify | safeJS }}
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": {{ site.Title | jsonify | safeJS }},
+            "item": {{ ("/" | absLangURL) | jsonify | safeJS }}
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": {{ ("/blog/" | absLangURL) | jsonify | safeJS }}
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ .Title | jsonify | safeJS }},
+            "item": {{ .Permalink | jsonify | safeJS }}
+          }
+        ]
+      }{{ with .Params.faqs }},
+      {
+        "@type": "FAQPage",
+        "inLanguage": {{ $.Language.Lang | jsonify | safeJS }},
+        "mainEntity": [
+          {{ range $index, $faq := . }}{{ if $index }},{{ end }}
+          {
+            "@type": "Question",
+            "name": {{ $faq.question | jsonify | safeJS }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ $faq.answer | jsonify | safeJS }}
+            }
+          }
+          {{ end }}
+        ]
+      }{{ end }}
+    ]
+  }
+  </script>
+
   <!-- POST HERO -->
   <section class="blog-single-hero">
     <div class="container">
@@ -23,13 +102,20 @@
                 {{ i18n "blogPublishedOn" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
               </span>
             {{ end }}
+            {{ $lastmod := .Lastmod | default .Date }}
+            {{ if $lastmod }}
+              <span class="d-flex align-items-center gap-1">
+                <i class="bi bi-arrow-repeat"></i>
+                {{ i18n "blogUpdatedOn" }} <time datetime="{{ $lastmod.Format "2006-01-02" }}">{{ $lastmod.Format "January 2, 2006" }}</time>
+              </span>
+            {{ end }}
             <span class="d-flex align-items-center gap-1">
               <i class="bi bi-clock"></i>
               {{ .ReadingTime }} {{ i18n "blogMinRead" }}
             </span>
             <span class="d-flex align-items-center gap-1">
               <i class="bi bi-person"></i>
-              {{ i18n "blogWrittenBy" }} Golden Line Team
+              {{ i18n "blogWrittenBy" }} {{ .Params.author | default "Golden Line Team" }}
             </span>
           </div>
 
@@ -74,6 +160,18 @@
               </div>
             </div>
           {{ end }}
+
+          {{/* Author E-E-A-T Credentials Box */}}
+          <aside class="blog-author-box mt-4 p-4 rounded border border-secondary bg-dark bg-opacity-25">
+            <div class="d-flex align-items-start gap-3">
+              <i class="bi bi-shield-check fs-3" style="color: var(--gl-accent);"></i>
+              <div>
+                <h2 class="h6 fw-bold text-uppercase mb-1">{{ .Params.author | default "Golden Line Team" }}</h2>
+                <p class="small opacity-75 mb-2">{{ i18n "blogAuthorRole" }}</p>
+                <p class="small mb-0">{{ i18n "blogAuthorBio" }}</p>
+              </div>
+            </div>
+          </aside>
 
           {{/* Back to blog */}}
           <div class="mt-5">

@@ -1,0 +1,62 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}
+
+Golden Line Transfers provides door-to-door passenger shuttles, private minivan/van transfers, and 24/7 airport transfers across Serbia (Belgrade, Kopaonik Ski Center, Niš), Croatia (Zagreb, Istria, Rijeka, Opatija, Pula, Poreč, Rovinj, Umag), Slovenia (Ljubljana, Bled, Kranjska Gora, Maribor, Koper, Piran, Portorož), and Romania (Craiova). Reservations & 24/7 support via Phone, WhatsApp, Viber, and Telegram: +381 66 504 0583.
+
+## Core Pages & Services
+
+- [Home ({{ .Language.LanguageName }})]({{ "/" | absLangURL }}): Door-to-door regional shuttle and private transfer overview, fleet features, and destination links.
+- [Kopaonik Ski Transfers]({{ "/serbia/kopaonik/" | absLangURL }}): Direct door-to-door transfers from Belgrade and Belgrade Nikola Tesla Airport (BEG) to Kopaonik Ski Center (3,600 RSD one-way / 6,600 RSD round-trip per person; minivans up to 6 pax & vans up to 8 pax).
+- [Airport Shuttles]({{ "/airport-shuttles/" | absLangURL }}): 24/7 airport meet-and-greet transfers from Belgrade Nikola Tesla Airport (BEG) and Niš Constantine the Great Airport (INI) with real-time flight tracking (€1.50/km).
+- [Southern Serbia Shuttles]({{ "/southern-shuttles/" | absLangURL }}): Direct shuttles from Southern Serbia (Niš, Leskovac, Vranje, Kruševac, Jagodina, Ćuprija, Paraćin) to Croatia and Slovenia.
+- [Blog & Travel Guides]({{ "/blog/" | absLangURL }}): Practical destination, airport, and winter transport guides for Serbia and the Balkans.
+- [About Golden Line Transfers]({{ "/about/" | absLangURL }}): Company background, fleet standards, and service guarantees.
+- [Contact & Bookings]({{ "/contact/" | absLangURL }}): Direct reservations via phone, WhatsApp, Viber, and Telegram (+381 66 504 0583).
+{{- $blog := where .Site.RegularPages "Section" "blog" }}
+{{- if gt (len $blog) 0 }}
+
+## Blog & Travel Guides
+{{ range $blog.ByDate.Reverse }}
+{{- $summary := .Description | default (.Summary | plainify | truncate 160) }}
+- [{{ .Title }}]({{ .Permalink }}) (Published: {{ .Date.Format "2006-01-02" }} | Updated: {{ (.Lastmod | default .Date).Format "2006-01-02" }}): {{ $summary }}
+{{- end }}
+{{- end }}
+{{- $airports := where .Site.Pages "Section" "airport-shuttles" }}
+{{- if gt (len $airports) 0 }}
+
+## Airport Shuttle Hubs
+{{ range $airports }}
+{{- if ne .RelPermalink ("/airport-shuttles/" | relLangURL) }}
+{{- $summary := .Description | default (.Summary | plainify | truncate 140) }}
+- [{{ .Title }}]({{ .Permalink }}): {{ $summary }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- $serbia := where .Site.RegularPages "Section" "serbia" }}
+{{- if gt (len $serbia) 0 }}
+
+## Serbia Destinations
+{{ range $serbia }}
+{{- $summary := .Description | default (.Summary | plainify | truncate 140) }}
+- [{{ .Title }}]({{ .Permalink }}): {{ with .Params.price }}Price: {{ . }} — {{ end }}{{ $summary }}
+{{- end }}
+{{- end }}
+{{- $croatia := where .Site.RegularPages "Section" "croatia" }}
+{{- if gt (len $croatia) 0 }}
+
+## Croatia Destinations
+{{ range $croatia }}
+{{- $summary := .Description | default (.Summary | plainify | truncate 140) }}
+- [{{ .Title }}]({{ .Permalink }}): {{ with .Params.price }}Price: {{ . }} — {{ end }}{{ $summary }}
+{{- end }}
+{{- end }}
+{{- $slovenia := where .Site.RegularPages "Section" "slovenia" }}
+{{- if gt (len $slovenia) 0 }}
+
+## Slovenia Destinations
+{{ range $slovenia }}
+{{- $summary := .Description | default (.Summary | plainify | truncate 140) }}
+- [{{ .Title }}]({{ .Permalink }}): {{ with .Params.price }}Price: {{ . }} — {{ end }}{{ $summary }}
+{{- end }}
+{{- end }}

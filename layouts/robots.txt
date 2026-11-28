@@ -1,0 +1,50 @@
+# Golden Line Transfers — robots.txt
+# Search engines, AI search citation crawlers, and model training crawlers
+# are listed explicitly so search citability and crawler access are unambiguous.
+
+User-agent: *
+Allow: /
+
+# ── Search & AI Answer-Engine Citability Crawlers ──
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# ── User-Initiated AI Assistants ──
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# ── AI Foundation-Model & Extended Crawlers ──
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}

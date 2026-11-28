@@ -164,6 +164,15 @@
 - id: blogWrittenBy
   translation: "Автор:"
 
+- id: blogUpdatedOn
+  translation: "Обновлено:"
+
+- id: blogAuthorRole
+  translation: "Специалисты по региональным и горным пассажирским перевозкам (Сербия, Хорватия, Словения)"
+
+- id: blogAuthorBio
+  translation: "Golden Line Transfers ежедневно выполняет трансферы от двери до двери на минивэнах и фургонах между Белградом, аэропортом Никола Тесла (BEG), аэропортом Ниш (INI), горнолыжным курортом Копаоник, Хорватией и Словенией с опытными профессиональными водителями."
+
 # Search
 - id: searchTitle
   translation: "Поиск"

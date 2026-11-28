@@ -1,6 +1,28 @@
 defaultContentLanguage = 'sr-latn'
 languageCode = 'sr-latn'
 title = 'Golden Line'
+enableRobotsTXT = true
+
+[frontmatter]
+  date = ['date', 'publishDate', 'lastmod']
+  lastmod = ['lastmod', 'lastUpdated', 'date', 'publishDate']
+
+[mediaTypes]
+  [mediaTypes.'text/plain']
+    suffixes = ['txt']
+
+[outputFormats]
+  [outputFormats.LLMS]
+    mediaType = 'text/plain'
+    baseName = 'llms'
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ['html', 'llms']
+  section = ['html', 'rss']
+  taxonomy = ['html']
+  term = ['html']
 
 # Language configuration
 [languages]

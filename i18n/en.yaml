@@ -164,6 +164,15 @@
 - id: blogWrittenBy
   translation: "By"
 
+- id: blogUpdatedOn
+  translation: "Updated:"
+
+- id: blogAuthorRole
+  translation: "Regional & Alpine Passenger Transport Specialists (Serbia, Croatia, Slovenia)"
+
+- id: blogAuthorBio
+  translation: "Golden Line Transfers operates daily door-to-door minivan and van shuttles between Belgrade, Nikola Tesla Airport (BEG), Niš Airport (INI), Kopaonik Ski Center, Croatia, and Slovenia with professional mountain-certified drivers."
+
 # Search
 - id: searchTitle
   translation: "Search"

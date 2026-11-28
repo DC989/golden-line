@@ -164,6 +164,15 @@
 - id: blogWrittenBy
   translation: "Autor:"
 
+- id: blogUpdatedOn
+  translation: "Ažurirano:"
+
+- id: blogAuthorRole
+  translation: "Specijalisti za regionalni i planinski prevoz putnika (Srbija, Hrvatska, Slovenija)"
+
+- id: blogAuthorBio
+  translation: "Golden Line Transfers svakodnevno organizuje kombi i minivan prevoz od vrata do vrata između Beograda, aerodroma Nikola Tesla (BEG), aerodroma Niš (INI), ski-centra Kopaonik, Hrvatske i Slovenije sa iskusnim profesionalnim vozačima."
+
 # Search
 - id: searchTitle
   translation: "Pretraga"

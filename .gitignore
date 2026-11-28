@@ -34,3 +34,9 @@ yarn-error.log*
 # Local environment files
 .env
 .env.local
+.venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+.agents/skills/blog-*/data/
+.agents/skills/seo-*/data/
