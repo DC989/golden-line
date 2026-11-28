@@ -1,0 +1,54 @@
+{{ define "main" }}
+  <!-- TAXONOMY HERO (/tags/ and /categories/) -->
+  <section class="blog-hero">
+    <div class="container text-center">
+      {{ if eq .Data.Plural "tags" }}
+        <i class="bi bi-tags blog-hero__icon d-block mb-3"></i>
+      {{ else }}
+        <i class="bi bi-folder2-open blog-hero__icon d-block mb-3"></i>
+      {{ end }}
+      <h1 class="display-3 fw-bold text-uppercase mb-3">{{ .Title }}</h1>
+      <div class="blog-hero__divider mx-auto mt-4"></div>
+    </div>
+  </section>
+
+  <!-- TAXONOMY TERMS GRID -->
+  <section class="py-5">
+    <div class="container">
+      {{ if .Data.Terms }}
+        <div class="row g-4 justify-content-center">
+          {{ range .Data.Terms.ByCount }}
+            <div class="col-sm-6 col-md-4 col-lg-3">
+              <article class="blog-card h-100 d-flex flex-column text-center p-4">
+                <div class="mb-3">
+                  <span class="blog-card__tag">
+                    {{ if eq $.Data.Plural "tags" }}#{{ end }}{{ .Page.Title }}
+                  </span>
+                </div>
+                <h2 class="blog-card__title h5 fw-bold mb-2">
+                  <a href="{{ .Page.RelPermalink }}" class="stretched-link">{{ .Page.Title }}</a>
+                </h2>
+                <div class="blog-card__meta mt-auto d-flex align-items-center justify-content-center gap-2 pt-2">
+                  <i class="bi bi-journal-text"></i>
+                  <span>{{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</span>
+                </div>
+              </article>
+            </div>
+          {{ end }}
+        </div>
+      {{ else }}
+        <div class="text-center py-5">
+          <i class="bi bi-journal-x display-1 opacity-25 mb-3 d-block"></i>
+          <p class="lead opacity-50">{{ i18n "blogNoPosts" }}</p>
+        </div>
+      {{ end }}
+
+      <div class="text-center mt-5">
+        <a href="{{ "/blog/" | relLangURL }}" class="btn btn-outline-light btn-sm d-inline-flex align-items-center gap-2">
+          <i class="bi bi-arrow-left"></i>
+          {{ i18n "blogBackToAll" }}
+        </a>
+      </div>
+    </div>
+  </section>
+{{ end }}

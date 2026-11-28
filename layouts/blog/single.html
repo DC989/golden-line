@@ -149,13 +149,16 @@
             {{ .Content }}
           </div>
 
-          {{/* Tags */}}
-          {{ with .Params.categories }}
+          {{/* Categories & Tags */}}
+          {{ if or .Params.categories .Params.tags }}
             <div class="blog-single__tags mt-5 pt-4 border-top border-secondary">
               <div class="d-flex flex-wrap gap-2 align-items-center">
                 <i class="bi bi-tags opacity-50"></i>
-                {{ range . }}
-                  <span class="blog-card__tag">{{ . }}</span>
+                {{ range .Params.categories }}
+                  <a href="{{ (printf "/categories/%s/" (. | urlize)) | relLangURL }}" class="blog-card__tag text-decoration-none">{{ . }}</a>
+                {{ end }}
+                {{ range .Params.tags }}
+                  <a href="{{ (printf "/tags/%s/" (. | urlize)) | relLangURL }}" class="blog-card__tag text-decoration-none">#{{ . }}</a>
                 {{ end }}
               </div>
             </div>
